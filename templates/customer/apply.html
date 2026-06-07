@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-2xl font-bold mb-4">New Application</h2>
+<form method="post" class="bg-white p-6 rounded-xl shadow space-y-4 max-w-3xl">
+  <div class="grid md:grid-cols-2 gap-4">
+    <select name="service_type" class="border rounded px-3 py-2" required>
+      <option value="">Select Service *</option>
+      <option value="new">New Aadhaar (Free)</option>
+      <option value="update_mobile">Mobile Update (₹50)</option>
+      <option value="update_address">Address Update (₹50)</option>
+      <option value="name_correction">Name Correction (₹100)</option>
+      <option value="dob_correction">DOB Correction (₹100)</option>
+      <option value="biometric">Biometric Update (₹100)</option>
+    </select>
+    <select name="branch_id" class="border rounded px-3 py-2">
+      <option value="">Select Branch</option>
+      {% for b in branches %}<option value="{{b.id}}">{{b.name}} — {{b.city}}</option>{% endfor %}
+    </select>
+    <input name="full_name" placeholder="Full Name *" class="border rounded px-3 py-2" required>
+    <input name="dob" type="date" class="border rounded px-3 py-2">
+    <select name="gender" class="border rounded px-3 py-2"><option>Male</option><option>Female</option><option>Other</option></select>
+    <input name="mobile" placeholder="Mobile" class="border rounded px-3 py-2">
+    <input name="email" type="email" placeholder="Email" class="border rounded px-3 py-2">
+    <input name="aadhaar_number" placeholder="Aadhaar (if update)" class="border rounded px-3 py-2">
+  </div>
+  <textarea name="address" placeholder="Address" class="w-full border rounded px-3 py-2" rows="3"></textarea>
+  <button class="bg-sky-600 text-white px-5 py-2 rounded font-semibold">Submit Application</button>
+</form>
+{% endblock %}

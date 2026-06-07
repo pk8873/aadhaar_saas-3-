@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Aadhaar Service Center{% endblock %}</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/static/icon.png">
+<meta name="theme-color" content="#0ea5e9">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  body{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto;}
+  .card{@apply bg-white rounded-xl shadow p-5;}
+</style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen">
+<nav class="bg-slate-900 text-white px-6 py-3 flex items-center justify-between shadow">
+  <a href="/" class="font-bold text-lg">🆔 Aadhaar Service Center</a>
+  <div class="flex items-center gap-4 text-sm">
+    {% if current_user.is_authenticated %}
+      {% if current_user.role in ['super_admin','branch_admin'] %}
+        <a href="{{url_for('admin_dashboard')}}" class="hover:text-sky-300">Admin</a>
+        <a href="{{url_for('admin_operators')}}" class="hover:text-sky-300">Operators</a>
+        <a href="{{url_for('admin_branches')}}" class="hover:text-sky-300">Branches</a>
+        <a href="{{url_for('admin_customers')}}" class="hover:text-sky-300">Customers</a>
+        <a href="{{url_for('admin_applications')}}" class="hover:text-sky-300">Applications</a>
+        <a href="{{url_for('admin_revenue')}}" class="hover:text-sky-300">Revenue</a>
+        <a href="{{url_for('admin_analytics')}}" class="hover:text-sky-300">Analytics</a>
+        <a href="{{url_for('admin_tickets')}}" class="hover:text-sky-300">Tickets</a>
+        <a href="{{url_for('admin_logs')}}" class="hover:text-sky-300">Logs</a>
+      {% elif current_user.role == 'operator' %}
+        <a href="{{url_for('operator_dashboard')}}" class="hover:text-sky-300">Queue</a>
+      {% else %}
+        <a href="{{url_for('customer_dashboard')}}" class="hover:text-sky-300">Dashboard</a>
+        <a href="{{url_for('apply')}}" class="hover:text-sky-300">New Application</a>
+        <a href="{{url_for('tickets')}}" class="hover:text-sky-300">Support</a>
+      {% endif %}
+      <a href="{{url_for('notifications')}}" class="hover:text-sky-300">🔔</a>
+      <span class="text-slate-300">{{current_user.username}} ({{current_user.role}})</span>
+      <a href="{{url_for('logout')}}" class="bg-rose-600 px-3 py-1 rounded">Logout</a>
+    {% else %}
+      <a href="{{url_for('login')}}" class="hover:text-sky-300">Login</a>
+      <a href="{{url_for('register')}}" class="bg-sky-600 px-3 py-1 rounded">Register</a>
+    {% endif %}
+  </div>
+</nav>
+
+<div class="max-w-7xl mx-auto p-6">
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for cat,msg in msgs %}
+      <div class="mb-3 px-4 py-3 rounded {{ 'bg-emerald-100 text-emerald-800' if cat=='success' else 'bg-rose-100 text-rose-800' }}">{{msg}}</div>
+    {% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</div>
+
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(()=>{});
+window.addEventListener('error', e => { console.warn('Handled:', e.message); });
+</script>
+</body></html>

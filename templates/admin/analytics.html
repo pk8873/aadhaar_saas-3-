@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-2xl font-bold mb-4">Analytics</h2>
+<div class="grid md:grid-cols-2 gap-5">
+  <div class="bg-white p-5 rounded-xl shadow"><h3 class="font-bold mb-3">Applications per Day</h3><canvas id="c1"></canvas></div>
+  <div class="bg-white p-5 rounded-xl shadow"><h3 class="font-bold mb-3">By Service</h3><canvas id="c2"></canvas></div>
+</div>
+<script>
+new Chart(document.getElementById('c1'),{type:'line',data:{labels:{{labels|tojson}},datasets:[{label:'Apps',data:{{data|tojson}},borderColor:'#0ea5e9',backgroundColor:'rgba(14,165,233,.2)',fill:true}]}});
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:{{ by_service|map(attribute=0)|list|tojson }},datasets:[{data:{{ by_service|map(attribute=1)|list|tojson }},backgroundColor:['#0ea5e9','#10b981','#f59e0b','#ef4444','#8b5cf6','#14b8a6']}]}});
+</script>
+{% endblock %}

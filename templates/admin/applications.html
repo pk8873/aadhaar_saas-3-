@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-2xl font-bold mb-4">All Applications</h2>
+<div class="bg-white rounded-xl shadow p-5 overflow-x-auto">
+<table class="w-full text-sm">
+<thead><tr class="text-left border-b text-slate-500"><th class="py-2">Ref</th><th>Customer</th><th>Service</th><th>Status</th><th>Fee</th><th>Branch</th><th>Date</th><th></th></tr></thead>
+<tbody>
+{% for a in apps %}
+<tr class="border-b"><td class="py-2 font-mono">{{a.ref_no}}</td><td>{{a.full_name}}</td><td>{{a.service_type}}</td><td>{{a.status}}</td><td>₹{{a.fee}}</td><td>{{a.branch.name if a.branch else '—'}}</td><td>{{a.created_at.strftime('%Y-%m-%d')}}</td><td><a class="text-sky-600" href="{{url_for('operator_app', app_id=a.id)}}">Open</a></td></tr>
+{% endfor %}
+</tbody></table></div>
+{% endblock %}

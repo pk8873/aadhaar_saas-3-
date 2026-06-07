@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center py-20">
+  <h1 class="text-5xl font-bold text-slate-900 mb-4">Aadhaar Service Center</h1>
+  <p class="text-lg text-slate-600 mb-8">Complete management SaaS — apply, track, and manage Aadhaar services online.</p>
+  <div class="flex gap-3 justify-center">
+    <a href="{{url_for('register')}}" class="bg-sky-600 text-white px-6 py-3 rounded-lg font-semibold">Get Started</a>
+    <a href="{{url_for('login')}}" class="bg-white border px-6 py-3 rounded-lg font-semibold">Login</a>
+  </div>
+</div>
+<div class="grid md:grid-cols-3 gap-5 mt-10">
+  <div class="bg-white p-6 rounded-xl shadow"><h3 class="font-bold mb-2">📝 Easy Application</h3><p class="text-sm text-slate-600">Apply for new Aadhaar, updates, corrections with guided forms.</p></div>
+  <div class="bg-white p-6 rounded-xl shadow"><h3 class="font-bold mb-2">📅 Appointments</h3><p class="text-sm text-slate-600">Book slots at any branch and get token instantly.</p></div>
+  <div class="bg-white p-6 rounded-xl shadow"><h3 class="font-bold mb-2">📊 Real-time Tracking</h3><p class="text-sm text-slate-600">Track status, download receipts, get notifications.</p></div>
+</div>
+{% endblock %}

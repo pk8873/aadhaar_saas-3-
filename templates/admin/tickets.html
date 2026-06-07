@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-2xl font-bold mb-4">Support Tickets</h2>
+<div class="space-y-3">
+{% for t in items %}
+<div class="bg-white p-5 rounded-xl shadow">
+  <div class="flex justify-between"><b>#{{t.id}} — {{t.subject}}</b><span class="text-xs px-2 py-1 rounded bg-slate-100">{{t.status}}</span></div>
+  <p class="text-sm text-slate-600 my-2">{{t.message}}</p>
+  {% if t.status != 'resolved' %}
+  <form method="post" action="{{url_for('admin_ticket_resolve', tid=t.id)}}" class="flex gap-2">
+    <input name="resolution" placeholder="Resolution" class="flex-1 border rounded px-3 py-2" required>
+    <button class="bg-emerald-600 text-white px-4 py-2 rounded">Resolve</button>
+  </form>
+  {% else %}<p class="text-sm text-emerald-700">✓ {{t.resolution}}</p>{% endif %}
+</div>
+{% else %}<p class="text-slate-500">No tickets.</p>{% endfor %}
+</div>
+{% endblock %}

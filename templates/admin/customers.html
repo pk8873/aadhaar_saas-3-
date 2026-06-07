@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-2xl font-bold mb-4">Customers</h2>
+<div class="bg-white rounded-xl shadow p-5 overflow-x-auto">
+<table class="w-full text-sm">
+<thead><tr class="text-left border-b text-slate-500"><th class="py-2">ID</th><th>Name</th><th>Username</th><th>Email</th><th>Mobile</th><th>Joined</th><th>Last Login</th></tr></thead>
+<tbody>
+{% for c in customers %}
+<tr class="border-b"><td class="py-2">{{c.id}}</td><td>{{c.full_name}}</td><td>{{c.username}}</td><td>{{c.email}}</td><td>{{c.mobile}}</td><td>{{c.created_at.strftime('%Y-%m-%d')}}</td><td>{{c.last_login.strftime('%Y-%m-%d') if c.last_login else '—'}}</td></tr>
+{% endfor %}
+</tbody></table></div>
+{% endblock %}

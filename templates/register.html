@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-md mx-auto bg-white p-8 rounded-xl shadow mt-10">
+  <h2 class="text-2xl font-bold mb-6">Create Account</h2>
+  <form method="post" class="space-y-3">
+    <input name="full_name" placeholder="Full Name" class="w-full border rounded px-3 py-2">
+    <input name="username" placeholder="Username *" class="w-full border rounded px-3 py-2" required>
+    <input name="email" type="email" placeholder="Email" class="w-full border rounded px-3 py-2">
+    <input name="mobile" placeholder="Mobile" class="w-full border rounded px-3 py-2">
+    <input name="password" type="password" placeholder="Password (6+ chars) *" class="w-full border rounded px-3 py-2" required>
+    <button class="w-full bg-sky-600 text-white py-2 rounded font-semibold">Register</button>
+  </form>
+</div>
+{% endblock %}

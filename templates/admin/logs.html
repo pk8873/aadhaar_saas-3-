@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-2xl font-bold mb-4">Activity Logs</h2>
+<div class="bg-white rounded-xl shadow p-5 overflow-x-auto">
+<table class="w-full text-sm"><thead><tr class="border-b text-slate-500 text-left"><th class="py-2">Time</th><th>User</th><th>Action</th><th>Detail</th><th>IP</th></tr></thead><tbody>
+{% for l in logs %}
+<tr class="border-b"><td class="py-1">{{l.created_at.strftime('%Y-%m-%d %H:%M:%S')}}</td><td>{{l.user_id or '-'}}</td><td>{{l.action}}</td><td>{{l.detail}}</td><td class="text-xs text-slate-500">{{l.ip}}</td></tr>
+{% endfor %}
+</tbody></table></div>
+{% endblock %}

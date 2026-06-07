@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-2xl font-bold mb-4">Notifications</h2>
+<div class="space-y-2">
+  {% for n in items %}
+    <div class="bg-white p-4 rounded shadow flex justify-between">
+      <div><b>{{n.title}}</b><div class="text-sm text-slate-600">{{n.body}}</div></div>
+      <div class="text-xs text-slate-400">{{n.created_at.strftime('%Y-%m-%d %H:%M')}}</div>
+    </div>
+  {% else %}<p class="text-slate-500">No notifications.</p>{% endfor %}
+</div>
+{% endblock %}

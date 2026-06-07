@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-2xl font-bold mb-4">Revenue & Expenses</h2>
+<div class="grid md:grid-cols-3 gap-4 mb-5">
+  <div class="bg-emerald-50 p-5 rounded-xl"><div class="text-sm">Total Revenue</div><div class="text-3xl font-bold text-emerald-700">₹{{ '%.2f'|format(total_rev) }}</div></div>
+  <div class="bg-rose-50 p-5 rounded-xl"><div class="text-sm">Total Expenses</div><div class="text-3xl font-bold text-rose-700">₹{{ '%.2f'|format(total_exp) }}</div></div>
+  <div class="bg-sky-50 p-5 rounded-xl"><div class="text-sm">Net Profit</div><div class="text-3xl font-bold text-sky-700">₹{{ '%.2f'|format(total_rev-total_exp) }}</div></div>
+</div>
+<div class="grid md:grid-cols-2 gap-5">
+  <div class="bg-white p-5 rounded-xl shadow">
+    <h3 class="font-bold mb-3">Payments</h3>
+    <table class="w-full text-sm"><thead><tr class="border-b text-slate-500 text-left"><th>Amount</th><th>Method</th><th>Date</th></tr></thead><tbody>
+    {% for p in payments %}<tr class="border-b"><td>₹{{p.amount}}</td><td>{{p.method}}</td><td>{{p.paid_at.strftime('%Y-%m-%d')}}</td></tr>
+    {% else %}<tr><td colspan="3" class="text-slate-500 py-2">No payments yet.</td></tr>{% endfor %}
+    </tbody></table>
+  </div>
+  <div class="bg-white p-5 rounded-xl shadow">
+    <h3 class="font-bold mb-3">Add Expense</h3>
+    <form method="post" class="space-y-2">
+      <select name="category" class="w-full border rounded px-3 py-2"><option>Rent</option><option>Salary</option><option>Electricity</option><option>Internet</option><option>Other</option></select>
+      <input name="amount" type="number" step="0.01" placeholder="Amount" class="w-full border rounded px-3 py-2" required>
+      <select name="branch_id" class="w-full border rounded px-3 py-2"><option value="">Select Branch</option>{% for b in branches %}<option value="{{b.id}}">{{b.name}}</option>{% endfor %}</select>
+      <input name="note" placeholder="Note" class="w-full border rounded px-3 py-2">
+      <button class="w-full bg-sky-600 text-white py-2 rounded">Record</button>
+    </form>
+    <h3 class="font-bold mt-5 mb-2">Recent Expenses</h3>
+    <table class="w-full text-sm"><tbody>
+    {% for e in expenses %}<tr class="border-b"><td>{{e.category}}</td><td>₹{{e.amount}}</td><td>{{e.spent_on}}</td></tr>{% endfor %}
+    </tbody></table>
+  </div>
+</div>
+{% endblock %}

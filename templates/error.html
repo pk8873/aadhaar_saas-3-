@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="bg-white p-10 rounded-xl shadow text-center max-w-lg mx-auto mt-10">
+  <h1 class="text-5xl font-bold text-rose-600">{{code}}</h1>
+  <p class="mt-3 text-slate-700">{{message}}</p>
+  <p class="text-xs text-slate-400 mt-2">Your session is safe — the site is still running.</p>
+  <a href="/" class="inline-block mt-5 bg-sky-600 text-white px-5 py-2 rounded">Home</a>
+</div>
+<script>setTimeout(()=>{ try{ alert("⚠️ {{message|e}}"); }catch(e){} }, 200);</script>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-2xl font-bold mb-4">Admin Dashboard</h2>
+<div class="grid md:grid-cols-4 gap-4 mb-6">
+  {% for k,v,c in [('Customers',stats.customers,'sky'),('Operators',stats.operators,'emerald'),('Branches',stats.branches,'violet'),('Total Apps',stats.apps_total,'amber'),('Pending',stats.apps_pending,'rose'),('Completed',stats.apps_done,'teal'),('Revenue',('₹%.0f'|format(stats.revenue)),'indigo')] %}
+    <div class="bg-white p-4 rounded-xl shadow">
+      <div class="text-sm text-slate-500">{{k}}</div>
+      <div class="text-2xl font-bold text-{{c}}-600">{{v}}</div>
+    </div>
+  {% endfor %}
+</div>
+<div class="bg-white rounded-xl shadow p-5">
+  <h3 class="font-bold mb-3">Recent Applications</h3>
+  <table class="w-full text-sm">
+    <thead><tr class="text-left border-b text-slate-500"><th class="py-2">Ref</th><th>Customer</th><th>Service</th><th>Status</th><th>Date</th></tr></thead>
+    <tbody>
+    {% for a in recent %}
+      <tr class="border-b"><td class="font-mono py-2">{{a.ref_no}}</td><td>{{a.full_name}}</td><td>{{a.service_type}}</td><td>{{a.status}}</td><td>{{a.created_at.strftime('%Y-%m-%d %H:%M')}}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
